@@ -220,7 +220,6 @@ footer {
   border-top: 1px solid rgba(16, 185, 129, 0.1);
 }
 
-/* ---------- LOGIN (Tampilan Baru) ---------- */
 .page-login {
   min-height: 100vh;
   display: flex;
