@@ -1,0 +1,394 @@
+/* ============================================================
+   AIRGUARD — style.css  (Tema: Udara Bersih / Emerald)
+   ============================================================ */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', system-ui, sans-serif; }
+
+/* ---------- BERANDA (Background Gambar) ---------- */
+.page-beranda {
+  min-height: 100vh;
+  background: 
+    /* Overlay Hitam Transparan */
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.85)),
+    url('img/bg-beranda.jpg') no-repeat center center/cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Sidebar (toggle via checkbox) */
+#menu-toggle { display: none; }
+
+/* --- SIDEBAR KANAN (Efek Kaca Hijau) --- */
+.sidebar {
+  position: fixed;
+  top: 0; 
+  right: 0; 
+  width: 340px;
+  max-width: 90vw;
+  height: 100vh;
+  background: rgba(4, 47, 46, 0.85); /* Hijau Teal Gelap Transparan */
+  backdrop-filter: blur(20px);
+  padding: 40px 32px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6); 
+  border-left: 1px solid rgba(16, 185, 129, 0.2); /* Garis tepi hijau tipis */
+}
+
+#menu-toggle:checked ~ .sidebar { 
+  transform: translateX(0); 
+}
+
+/* --- TOMBOL CLOSE (X) --- */
+.sidebar .close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  font-size: 32px;
+  cursor: pointer;
+  color: #6ee7b7; /* Hijau muda */
+  line-height: 1;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+.sidebar .close:hover { 
+  color: #fff; 
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(220, 38, 38, 0.5);
+  transform: rotate(90deg);
+}
+
+/* --- BRAND / LOGO --- */
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-top: 5px;
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid rgba(16, 185, 129, 0.4); /* Garis bawah hijau */
+  display: inline-block;
+  width: 100%;
+}
+.brand span { color: #10b981; } /* Teks GUARD jadi hijau */
+
+/* --- MENU TITLE --- */
+.menu-title {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: #6ee7b7; /* Hijau pastel */
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* --- NAVIGASI MENU --- */
+.sidebar nav { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+.sidebar nav a {
+  color: #d1fae5; /* Teks menu hijau sangat muda */
+  text-decoration: none;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent; 
+}
+
+.sidebar nav a:hover {
+  background: rgba(16, 185, 129, 0.1); /* Latar hijau transparan */
+  color: #fff;
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateX(-6px);
+}
+
+.sidebar nav a.active {
+  background: linear-gradient(135deg, #10b981, #059669); /* Gradient Hijau Emerald */
+  color: #fff;
+  border-color: #34d399;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); /* Pendaran hijau */
+  font-weight: 600;
+}
+
+/* --- TOMBOL HAMBURGER --- */
+.hamburger {
+  position: fixed;
+  top: 24px; 
+  right: 24px; 
+  width: 52px;
+  height: 52px;
+  background: rgba(6, 78, 59, 0.5); /* Kaca hijau */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.hamburger:hover { 
+  background: rgba(4, 47, 46, 0.9); 
+  border-color: #10b981;
+  transform: scale(1.05);
+}
+
+/* --- OVERLAY --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 95;
+}
+#menu-toggle:checked ~ .overlay { opacity: 1; pointer-events: auto; }
+
+/* ---------- HERO SECTION (Kotak Kaca Hijau) ---------- */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+  width: 100%;
+}
+
+.hero-card {
+  background: rgba(15, 23, 42, 0.6); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Garis tepi putih tipis */
+  border-radius: 24px;
+  padding: 50px 40px;
+  max-width: 850px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); /* Bayangan lebih gelap */
+  animation: fadeUp 0.8s ease-out;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4.5vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: #fff;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.hero p {
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.8;
+  color: #d1fae5; /* Teks paragraf hijau sangat muda */
+  margin-bottom: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ---------- FOOTER (Menyatu) ---------- */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #6ee7b7; /* Teks footer hijau */
+  font-size: 13px;
+  line-height: 1.6;
+  background: rgba(4, 47, 46, 0.6);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+/* ---------- LOGIN (Tampilan Baru) ---------- */
+.page-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  /* Background abu-abu kebiruan yang sangat lembut (seperti di gambar) */
+  background: #f8fafc; 
+  background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%); /* Sedikit sentuhan hijau */
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp .5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  text-align: center; /* Agar ikon dan teks ke tengah */
+
+  /* TAMBAHKAN BARIS INI */
+  animation: floating 4s ease-in-out infinite; 
+}
+
+/* Kotak Ikon di Atas */
+.login-icon-box {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px auto;
+  background: linear-gradient(135deg, #10b981, #059669); /* Hijau Emerald */
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.login-brand { margin-bottom: 28px; }
+.login-brand h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.login-brand h1 span { color: #10b981; }
+.login-brand p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.login-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  border-left: 4px solid #dc2626;
+  text-align: left;
+}
+
+/* Form */
+.login-form { text-align: left; }
+.input-group { margin-bottom: 18px; }
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #0f172a;
+  transition: all .3s ease;
+  outline: none;
+  background: #f8fafc;
+}
+.input-group input::placeholder { color: #94a3b8; font-weight: 400; }
+.input-group input:focus {
+  border-color: #10b981;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+/* Tombol Login */
+.login-form button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.login-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.4);
+}
+
+/* Link Kembali (Di dalam kotak) */
+.login-footer {
+  margin-top: 16px; /* Dikurangi dari 24px agar lebih dekat */
+  padding-top: 0;   /* Dihapus paddingnya */
+  text-align: center;
+  /* border-top: 1px solid #f1f5f9; <-- Hapus atau beri komentar pada baris ini agar tidak ada garis */
+}
+
+.back-link {
+  font-size: 13px;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  display: inline-block;
+  padding: 8px 16px; /* Tambahkan padding di link agar area kliknya lebih luas */
+  border-radius: 8px;
+}
+
+.back-link:hover { 
+  color: #10b981; 
+  background: #f0fdf4; /* Tambahan efek latar hijau sangat muda saat di-hover */
+  text-decoration: none;
+}
+
+/* Animasi Mengambang */
+@keyframes floating {
+  0% { 
+    transform: translateY(0px); 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); 
+  }
+  50% { 
+    transform: translateY(-12px); /* Kotak naik ke atas */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); /* Bayangan makin luas saat naik */
+  }
+  100% { 
+    transform: translateY(0px); 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); 
+  }
+}
